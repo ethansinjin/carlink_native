@@ -50,7 +50,7 @@ enum class LogPreset(
         color = Color(0xFFBA68C8), // purple[300]
     ),
     RX_MESSAGES(
-        displayName = "Adapter Messages",
+        displayName = "Box Messages",
         description = "Raw messages (no video/audio)",
         color = Color(0xFF7986CB), // indigo[300]
     ),
@@ -97,7 +97,10 @@ enum class LogPreset(
  *     - true: for user-requested diagnostic presets (DEBUG, PERFORMANCE, RX_MESSAGES,
  *       VIDEO_ONLY, AUDIO_ONLY, PIPELINE_DEBUG, CLUSTER_MEDIA) — the user explicitly
  *       asked for diagnostics, so force inline helpers on in release builds too.
+ *
+ * Applies per-tag log levels for the preset; length is the one-line-per-tag config table.
  */
+@Suppress("LongMethod")
 fun LogPreset.apply() {
     when (this) {
         LogPreset.SILENT -> {
